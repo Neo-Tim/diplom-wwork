@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Zay Shop - Главная{% endblock %}
+
+{% block content %}
+<!-- Banner Hero -->
+<div id="template-mo-zay-hero-carousel" class="carousel slide" data-bs-ride="carousel">
+    <ol class="carousel-indicators">
+        <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="0" class="active"></li>
+        <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="1"></li>
+        <li data-bs-target="#template-mo-zay-hero-carousel" data-bs-slide-to="2"></li>
+    </ol>
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="container">
+                <div class="row p-5">
+                    <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                        <img class="img-fluid" src="{% static 'img/banner_img_01.jpg' %}" alt="">
+                    </div>
+                    <div class="col-lg-6 mb-0 d-flex align-items-center">
+                        <div class="text-align-left align-self-center">
+                            <h1 class="h1 text-success"><b>Zay</b> eCommerce</h1>
+                            <h3 class="h2">Интернет-магазин на Django</h3>
+                            <p>Добро пожаловать в Zay Shop — ваш надёжный магазин с широким ассортиментом товаров.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="container">
+                <div class="row p-5">
+                    <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                        <img class="img-fluid" src="{% static 'img/banner_img_02.jpg' %}" alt="">
+                    </div>
+                    <div class="col-lg-6 mb-0 d-flex align-items-center">
+                        <div class="text-align-left">
+                            <h1 class="h1">Качество и надёжность</h1>
+                            <h3 class="h2">Только лучшие товары</h3>
+                            <p>Мы тщательно отбираем товары для нашего каталога.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <div class="container">
+                <div class="row p-5">
+                    <div class="mx-auto col-md-8 col-lg-6 order-lg-last">
+                        <img class="img-fluid" src="{% static 'img/banner_img_03.jpg' %}" alt="">
+                    </div>
+                    <div class="col-lg-6 mb-0 d-flex align-items-center">
+                        <div class="text-align-left">
+                            <h1 class="h1">Быстрая доставка</h1>
+                            <h3 class="h2">Удобная оплата</h3>
+                            <p>Оформите заказ и получите его в кратчайшие сроки.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a class="carousel-control-prev text-decoration-none w-auto ps-3" href="#template-mo-zay-hero-carousel" role="button" data-bs-slide="prev">
+        <i class="fas fa-chevron-left"></i>
+    </a>
+    <a class="carousel-control-next text-decoration-none w-auto pe-3" href="#template-mo-zay-hero-carousel" role="button" data-bs-slide="next">
+        <i class="fas fa-chevron-right"></i>
+    </a>
+</div>
+
+<!-- Categories -->
+<section class="container py-5">
+    <div class="row text-center pt-3">
+        <div class="col-lg-6 m-auto">
+            <h1 class="h1">Категории</h1>
+            <p>Выберите интересующую категорию товаров</p>
+        </div>
+    </div>
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-12 col-md-4 p-5 mt-3">
+            <a href="{% url 'shop:shop' %}?category={{ category.id }}">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" class="rounded-circle img-fluid border" alt="{{ category.name }}">
+                {% else %}
+                <img src="{% static 'img/category_img_01.jpg' %}" class="rounded-circle img-fluid border" alt="{{ category.name }}">
+                {% endif %}
+            </a>
+            <h5 class="text-center mt-3 mb-3">{{ category.name }}</h5>
+            <p class="text-center"><a class="btn btn-success" href="{% url 'shop:shop' %}?category={{ category.id }}">В каталог</a></p>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <p class="text-muted">Категории пока не добавлены. Добавьте их в админ-панели.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="bg-light">
+    <div class="container py-5">
+        <div class="row text-center py-3">
+            <div class="col-lg-6 m-auto">
+                <h1 class="h1">Популярные товары</h1>
+                <p>Рекомендуем обратить внимание на эти товары</p>
+            </div>
+        </div>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-12 col-md-4 mb-4">
+                <div class="card h-100">
+                    <a href="{% url 'shop:product_detail' product.pk %}">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="{% static 'img/feature_prod_01.jpg' %}" class="card-img-top" alt="{{ product.name }}">
+                        {% endif %}
+                    </a>
+                    <div class="card-body">
+                        <ul class="list-unstyled d-flex justify-content-between">
+                            <li>
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= product.get_average_rating %}
+                                    <i class="text-warning fa fa-star"></i>
+                                    {% else %}
+                                    <i class="text-muted fa fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </li>
+                            <li class="text-muted text-right">{{ product.price }} ₽</li>
+                        </ul>
+                        <a href="{% url 'shop:product_detail' product.pk %}" class="h2 text-decoration-none text-dark">{{ product.name }}</a>
+                        <p class="card-text">{{ product.description|truncatewords:15 }}</p>
+                        <p class="text-muted">Отзывов: {{ product.reviews.count }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">Товары пока не добавлены. Добавьте их в админ-панели.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

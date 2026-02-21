@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Контакты - Zay Shop{% endblock %}
+
+{% block content %}
+<div class="container-fluid bg-light py-5">
+    <div class="col-md-6 m-auto text-center">
+        <h1 class="h1">Связаться с нами</h1>
+        <p>По всем вопросам обращайтесь по указанным контактам.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fa fa-phone fa-2x text-success mb-3"></i>
+                    <h5>Телефон</h5>
+                    <p class="mb-0">010-020-0340</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fa fa-envelope fa-2x text-success mb-3"></i>
+                    <h5>Email</h5>
+                    <p class="mb-0">info@company.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-map-marker-alt fa-2x text-success mb-3"></i>
+                    <h5>Адрес</h5>
+                    <p class="mb-0">123 Consectetur at ligula 10660</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

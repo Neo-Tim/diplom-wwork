@@ -1,0 +1,173 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Zay Shop{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/slick.min.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'css/slick-theme.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="bg-light">
+    <div class="container pb-5">
+        <div class="row">
+            <div class="col-lg-5 mt-5">
+                <div class="card mb-3">
+                    {% if product.image %}
+                    <img class="card-img img-fluid" src="{{ product.image.url }}" alt="{{ product.name }}" id="product-detail">
+                    {% else %}
+                    <img class="card-img img-fluid" src="{% static 'img/product_single_10.jpg' %}" alt="{{ product.name }}" id="product-detail">
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-7 mt-5">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 class="h2">{{ product.name }}</h1>
+                        <p class="h3 py-2">{{ product.price }} ₽</p>
+                        <p class="py-2">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= product.get_average_rating %}
+                                <i class="fa fa-star text-warning"></i>
+                                {% else %}
+                                <i class="fa fa-star text-secondary"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="list-inline-item text-dark">Рейтинг {{ product.get_average_rating }} | {{ product.reviews.count }} отзывов</span>
+                        </p>
+                        <p class="list-inline-item"><strong>Категория:</strong> {{ product.category.name }}</p>
+
+                        <h6>Описание:</h6>
+                        <p>{{ product.description|default:"Описание отсутствует." }}</p>
+
+                        {% if product.in_stock %}
+                        <form action="{% url 'shop:product_detail' product.pk %}" method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="add_to_cart">
+                            <div class="row">
+                                <div class="col-auto">
+                                    <ul class="list-inline pb-3">
+                                        <li class="list-inline-item">Количество:</li>
+                                        <li class="list-inline-item"><span class="btn btn-success" id="btn-minus">-</span></li>
+                                        <li class="list-inline-item"><span class="badge bg-secondary" id="var-value">1</span></li>
+                                        <li class="list-inline-item"><span class="btn btn-success" id="btn-plus">+</span></li>
+                                        <input type="hidden" name="quantity" id="product-quanity" value="1">
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="row pb-3">
+                                <div class="col d-grid">
+                                    <button type="submit" class="btn btn-success btn-lg" name="submit" value="addtocard">В корзину</button>
+                                </div>
+                                {% if user.is_authenticated %}
+                                <div class="col d-grid">
+                                    {% if in_favorites %}
+                                    <a href="{% url 'shop:favorite_remove' product.id %}?next={% url 'shop:product_detail' product.pk %}" class="btn btn-outline-danger btn-lg">Убрать из избранного</a>
+                                    {% else %}
+                                    <a href="{% url 'shop:favorite_add' product.id %}?next={% url 'shop:product_detail' product.pk %}" class="btn btn-outline-success btn-lg">В избранное</a>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </form>
+                        {% else %}
+                        <p class="text-danger">Товар временно отсутствует</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="py-5">
+    <div class="container">
+        <h4>Отзывы</h4>
+        {% if user.is_authenticated %}
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_review">
+            <div class="mb-3">
+                <label for="id_rating">Оценка</label>
+                {{ review_form.rating }}
+            </div>
+            <div class="mb-3">
+                <label for="id_text">Текст отзыва</label>
+                {{ review_form.text }}
+            </div>
+            <button type="submit" class="btn btn-success">Добавить отзыв</button>
+        </form>
+        {% else %}
+        <p class="text-muted">Войдите, чтобы оставить отзыв.</p>
+        {% endif %}
+
+        {% for review in reviews %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <p class="mb-1">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                        <i class="fa fa-star text-warning"></i>
+                        {% else %}
+                        <i class="fa fa-star text-muted"></i>
+                        {% endif %}
+                    {% endfor %}
+                    <strong>{{ review.user.username }}</strong> — {{ review.created_at|date:"d.m.Y" }}
+                </p>
+                <p class="mb-0">{{ review.text }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">Пока нет отзывов.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Related Products -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-left p-2 pb-3">
+            <h4>Похожие товары</h4>
+        </div>
+        <div class="row">
+            {% for p in related_products %}
+            <div class="col-md-3 p-2 pb-3">
+                <div class="product-wap card rounded-0">
+                    <div class="card rounded-0">
+                        <a href="{% url 'shop:product_detail' p.pk %}">
+                            {% if p.image %}
+                            <img class="card-img rounded-0 img-fluid" src="{{ p.image.url }}" alt="{{ p.name }}">
+                            {% else %}
+                            <img class="card-img rounded-0 img-fluid" src="{% static 'img/shop_08.jpg' %}" alt="{{ p.name }}">
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <a href="{% url 'shop:product_detail' p.pk %}" class="h3 text-decoration-none">{{ p.name }}</a>
+                        <p class="text-center mb-0">{{ p.price }} ₽</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var val = 1;
+    document.getElementById('btn-minus').onclick = function() {
+        val = val > 1 ? val - 1 : 1;
+        document.getElementById('var-value').textContent = val;
+        document.getElementById('product-quanity').value = val;
+    };
+    document.getElementById('btn-plus').onclick = function() {
+        val++;
+        document.getElementById('var-value').textContent = val;
+        document.getElementById('product-quanity').value = val;
+    };
+});
+</script>
+{% endblock %}

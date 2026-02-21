@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О нас - Zay Shop{% endblock %}
+
+{% block content %}
+<section class="bg-success py-5">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            <div class="col-md-8 text-white">
+                <h1>О нас</h1>
+                <p>
+                    Zay Shop — интернет-магазин, созданный на Django. Мы предлагаем широкий ассортимент товаров
+                    с удобной навигацией, корзиной покупок и личным кабинетом.
+                </p>
+            </div>
+            <div class="col-md-4">
+                <img src="{% static 'img/about-hero.svg' %}" alt="About Hero">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row text-center pt-5 pb-3">
+        <div class="col-lg-6 m-auto">
+            <h1 class="h1">Наши преимущества</h1>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-lg-3 pb-5">
+            <div class="h-100 py-5 services-icon-wap shadow">
+                <div class="h1 text-success text-center"><i class="fa fa-truck fa-lg"></i></div>
+                <h2 class="h5 mt-4 text-center">Доставка</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 pb-5">
+            <div class="h-100 py-5 services-icon-wap shadow">
+                <div class="h1 text-success text-center"><i class="fas fa-exchange-alt"></i></div>
+                <h2 class="h5 mt-4 text-center">Возврат</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 pb-5">
+            <div class="h-100 py-5 services-icon-wap shadow">
+                <div class="h1 text-success text-center"><i class="fa fa-percent"></i></div>
+                <h2 class="h5 mt-4 text-center">Акции</h2>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 pb-5">
+            <div class="h-100 py-5 services-icon-wap shadow">
+                <div class="h1 text-success text-center"><i class="fa fa-user"></i></div>
+                <h2 class="h5 mt-4 text-center">Поддержка</h2>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

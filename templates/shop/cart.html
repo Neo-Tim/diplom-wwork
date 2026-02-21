@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Корзина - Zay Shop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="h2 pb-4">Корзина</h1>
+    {% if cart_items %}
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th>Цена</th>
+                    <th>Количество</th>
+                    <th>Сумма</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>
+                        <a href="{% url 'shop:product_detail' item.product.pk %}" class="text-decoration-none text-dark">
+                            {% if item.product.image %}
+                            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="rounded" width="60" height="60">
+                            {% else %}
+                            <img src="{% static 'img/shop_01.jpg' %}" alt="{{ item.product.name }}" class="rounded" width="60" height="60">
+                            {% endif %}
+                            {{ item.product.name }}
+                        </a>
+                    </td>
+                    <td>{{ item.product.price }} ₽</td>
+                    <td>
+                        <form action="{% url 'shop:cart' %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="update">
+                            <div class="input-group input-group-sm" style="width: 120px;">
+                                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" class="form-control">
+                                <button type="submit" class="btn btn-outline-success">OK</button>
+                            </div>
+                        </form>
+                    </td>
+                    <td>{{ item.total_price }} ₽</td>
+                    <td>
+                        <form action="{% url 'shop:cart' %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                            <input type="hidden" name="action" value="remove">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="row">
+        <div class="col-md-6"></div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Итого: {{ cart_total }} ₽</h5>
+                    <a href="{% url 'shop:shop' %}" class="btn btn-outline-success">Продолжить покупки</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <p class="text-muted">Корзина пуста.</p>
+    <a href="{% url 'shop:shop' %}" class="btn btn-success">Перейти в каталог</a>
+    {% endif %}
+</div>
+{% endblock %}

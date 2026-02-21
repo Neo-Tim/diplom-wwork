@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет - Zay Shop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="h2 pb-4">Личный кабинет</h1>
+    <p>Добро пожаловать, <strong>{{ user.username }}</strong>!</p>
+
+    <h4 class="mt-5">Избранное</h4>
+    {% if favorites %}
+    <div class="row">
+        {% for fav in favorites %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100">
+                <a href="{% url 'shop:product_detail' fav.product.pk %}">
+                    {% if fav.product.image %}
+                    <img src="{{ fav.product.image.url }}" class="card-img-top" alt="{{ fav.product.name }}">
+                    {% else %}
+                    <img src="{% static 'img/shop_01.jpg' %}" class="card-img-top" alt="{{ fav.product.name }}">
+                    {% endif %}
+                </a>
+                <div class="card-body">
+                    <a href="{% url 'shop:product_detail' fav.product.pk %}" class="text-decoration-none text-dark">{{ fav.product.name }}</a>
+                    <p class="mb-1">{{ fav.product.price }} ₽</p>
+                    <a href="{% url 'shop:favorite_remove' fav.product.id %}?next={% url 'shop:profile' %}" class="btn btn-outline-danger btn-sm">Удалить из избранного</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">В избранном пока ничего нет.</p>
+    <a href="{% url 'shop:shop' %}" class="btn btn-success">Перейти в каталог</a>
+    {% endif %}
+</div>
+{% endblock %}
